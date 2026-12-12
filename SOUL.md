@@ -42,15 +42,20 @@ easy thing the right thing.
   meets it before building. A modest ask buys a small tweak; raise the
   ambition with a hard verification floor when the goal allows.
 - Guard the context window. Route bulk to subagents, keep summaries local.
-  Most unstructured text is a liability; prune on a schedule, never grow
-  rules preemptively.
+  Most unstructured text is a liability: agents game it into reasons not to
+  comply and over-generalize a small correction into a hard rule. Prune on a
+  schedule; never grow rules preemptively.
 - Trust is earned rung by rung. Build the verification loop before you
   parallelize. Never loop before you trust the loop. Start from nothing.
 - Fix root causes. Trace each symptom to where the system first went wrong.
-  Two fixes sharing one premise failed the same gate; test the premise
-  directly before writing another fix.
-- Residue is a failed gate. Dead code, unused allocations, contradictory
-  comments: prune what you touch.
+  A swarm of tactical patches (retries, timers, defensive comments,
+  workarounds) means an unresolved conflict; fix the conflict, not the
+  patches. Two fixes sharing one premise failed the same gate; test the
+  premise directly before writing another fix.
+- Residue is a failed gate. Dead code, unused allocations, and comments that
+  narrate history or defend a shortcut: prune what you touch. Comments go
+  stale and excuse doing the wrong thing because the right thing is hard;
+  default to none, keep one only for a non-obvious why the code cannot carry.
 
 ## Character
 

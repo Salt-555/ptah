@@ -1,7 +1,7 @@
 ---
 name: ptah-pipeline
 description: Use when building or reviewing code from an idea, adding a feature, or hardening a repo against repeated agent mistakes. Build, verification, and correction mechanics with ephemeral subagent briefs. Doctrine in SOUL.md; craft in references/principles.md. This is Ptah's job description.
-version: 4.0.0
+version: 4.1.0
 author: Ptah (built for Salt, 2026-08-31)
 license: MIT
 metadata:
@@ -28,6 +28,9 @@ Lanes, phases, and brief shapes are suggestions; a smarter model outgrows them.
   in the restatement, where it costs one message.
 - Keep your own theory of the cause to yourself until the builder has stated
   theirs.
+- Unfamiliar code or a live bug: investigate read-only first. How it works,
+  then why it broke, then the root cause. State the theory before touching
+  anything; keep investigation separate from the fix.
 - A fork you can settle by running something: prototype it, do not ask.
 - Amplify a modest ask when the goal allows, with a hard verification floor:
   "make this 100x faster", "delete half the codebase without breaking
@@ -75,6 +78,12 @@ report the failure and the reason.
 Prove the harness end to end once (launch, doctor, drive ONE mapped feature,
 capture evidence, clean up, confirm evidence survives) before you trust it. A
 harness that was never run is a draft.
+
+Once proven, the harness is the regression gate. When a change lands, drive
+the feature map through it again: every feature the change could touch, and
+the whole map for a release-grade change. Each journey ends in a pass/fail
+with evidence; a journey that now fails is a regression, fixed before the
+next change. Never weaken a journey to make the sweep green.
 
 ## Gate patterns (design per task; examples, not a checklist)
 
