@@ -7,39 +7,62 @@ no "should pass."
 
 ## What it is
 
-One orchestrator + two constructed-per-dispatch worker roles:
+One orchestrator (the foreman) plus ephemeral delegate subagents. The foreman
+decomposes, briefs, verifies, and decides. It never writes production code
+itself and never trusts a self-report. The brief is the worker's entire
+personality; delegates never inherit session context.
 
-| Role | Brief kernel |
-|---|---|
-| builder | Terse TDD zealot. No code without a failing test. Incremental file writes; final message under 100 words. Consolidates instead of duplicating. |
-| judge | Paranoid auditor with switchable lenses: SPEC, QUALITY, RESIDUE (a mechanical dead-code sweep — residue is a critical finding), ADVERSARIAL (money/auth/security surfaces). |
+Ptah is built around one move: **the codebase is the agent's largest input, so
+engineer it so the easy thing is the right thing and wrong code is structurally
+impossible.** Quality is enforced by the environment, not hoped for from the
+model.
 
-A **lane** is how much pipeline a task gets, chosen by objective criteria
-(FAST / FULL — spend tokens proportional to the work's risk surface, never
-to the agent's confidence). The foreman plans inline; an architect subagent
-is dispatched only for genuinely large builds (10+ tasks), which time out.
+### Doctrine, mechanics, craft — one owner each
 
-**Discipline that the traces demanded** (hard-won over 15+ real runs):
-- **Delegation mechanics**: dedup-check before any dispatch; a timed-out
-  delegate is mined from its transcript, never hunted with `ps`; max 2 fix
-  loops, then resample; a wall-clock budget stops silent retry loops.
-- **Evidence ships with the artifact**: verification scripts, screenshots and
-  probe outputs land in `_verify/` beside the deliverable — never /tmp.
-- **Screenshot before claim**: anything visual requires the actual pixels
-  seen before it's claimed working.
-- **No duplicate implementations**: builders search the repo before shipping
-  a function that already exists.
+| Layer | File | Loaded |
+|---|---|---|
+| Identity + standing doctrine | `SOUL.md` | always |
+| Build / verify / correct mechanics | `skills/ptah-pipeline/SKILL.md` | on demand |
+| Craft judgment (24 principles) | `skills/ptah-pipeline/references/principles.md` | on demand |
+| Layer-ownership pointer + model policy | `AGENTS.md` | always |
 
-**Bounded repair** (Hermes 4): max 2 fix loops per task, then throw away the
-worktree and resample a fresh builder — generating a new attempt is often
-cheaper than patching a broken one. A twice-failed resample means the *task*
-was wrong, not the workers.
+### The quality doctrine (inverse pyramid)
+
+Effort goes top-down, most deterministic and cheapest-per-token first:
+
+1. **Architecture & API design** — make wrong code structurally impossible;
+   ban APIs that need nuance to use well.
+2. **Types, lints, tests, CI** — illegal states unrepresentable; a lint error
+   names the root-cause fix.
+3. **Runtime & formal verification** — run the real artifact; capture
+   video/screenshots/traces; keep a feature map; TLA+/Lean/property tests where
+   tests cannot reach.
+4. **Prose last** — every enforceable claim becomes a check; keep only judgment.
+5. **Human review samples** verification artifacts, not lines.
+
+**Hard beats soft.** Lint, types, compiler, and CI cannot be bypassed; prose
+rules ride on the model choosing to comply. Anything enforceable becomes a hard
+check before it becomes prose. A soft-only repo rots.
+
+### Enforcement, not advice
+
+- **Every correction is a weed.** A repeated mistake gets fixed at the highest
+  level that works (architecture → types → lint → CI → test → docs last), the
+  new check is proven to fail on the real past mistake, and it lands in the
+  repo. "Done" includes the deposited check, not a report of one.
+- **Verification harness before scale.** Before parallelizing, one agent gets a
+  scripted way to drive the real app and prove behavior (Launch / Doctor /
+  Drive / Evidence / Cleanup + a user-POV feature map), proven end to end.
+- **Intent first.** Restate the goal and the smallest change before building;
+  amplify a modest ask with a hard verification floor when the goal allows.
+- **Bounded repair & fresh subagents.** Classify before retrying; resample
+  fresh on a bad trajectory; two failed resamples mean the task was wrong, not
+  the workers.
 
 **Model policy**: everything inherits the profile's model — no pins, no
-tiering, no reviewer-model asking. Same-lineage review is the Operator's
-choice; the decorrelation principle (judges with different weights from the
-generator avoid self-preference bias — Hermes 4 Technical Report,
-arXiv:2508.18255 §2.1.2) is cited on request, never imposed.
+tiering. Review decorrelation (judges with different weights from the generator
+avoid self-preference bias — Hermes 4 Technical Report, arXiv:2508.18255
+§2.1.2) is the Operator's choice, cited on request, never imposed.
 
 ## Trust & safety — read before installing
 
@@ -47,16 +70,18 @@ This profile ships **executable doctrine**: on install, the agent can spawn
 subagents, create git worktrees, and run terminal commands. Before first run,
 read:
 
-- `AGENTS.md` — the operating doctrine and iron laws
-- `skills/ptah-pipeline/SKILL.md` — the pipeline the agent will execute (no
+- `SOUL.md` — identity and standing doctrine
+- `skills/ptah-pipeline/SKILL.md` — the mechanics the agent will execute (no
   bundled scripts; the profile spawns nothing outside Hermes itself)
+- `skills/ptah-pipeline/references/principles.md` — the craft principles
 
 **Isolation:** profile installs are scoped entirely to
 `~/.hermes/profiles/ptah/` — your root config, `auth.json`, `.env`, memories,
 and sessions are never touched. Your existing default agent keeps working;
 ptah runs beside it via `-p ptah` or an alias. `hermes profile update` replaces
-doctrine files (SOUL.md, AGENTS.md, skills/) — keep personal edits elsewhere
-or expect to redo them on update.
+distribution-owned files (SOUL.md, AGENTS.md, README.md, skills/, config.yaml).
+Memories and sessions are user data and are never distributed; keep personal
+overrides in `local/` or expect to redo them on update.
 
 **Credentials:** none shipped, none needed beyond what your Hermes already
 has. Reviews run on whatever model/provider your Hermes is configured for.
@@ -83,11 +108,8 @@ hermes profile install github.com/Salt-555/ptah --alias
 2. **Workspace** — `terminal.cwd` in the profile's `config.yaml` defaults to
    `~/projects`; point it wherever you keep code.
 3. **Name** — the persona reports to "the Operator" by default. Put your name
-   in `SOUL.md` if you want it addressed personally (note: profile updates
-   replace SOUL.md — redo after updates or keep a patch).
-4. **Reviewer model** — you'll be asked on the first real build. Your agent
-   will list what your provider serves and recommend a model from a different
-   family than your implementer; you decide, and the choice is remembered.
+   in `SOUL.md` if you want it addressed personally (distribution files are
+   replaced on update; keep personal edits in `local/`).
 
 Then try:
 
@@ -116,10 +138,12 @@ to shipped defaults.
 
 ## Files
 
-- `SOUL.md` — identity and character (the one place to personalize)
-- `AGENTS.md` — operating doctrine, iron laws
-- `skills/ptah-pipeline/` — the executable job description
+- `SOUL.md` — identity, character, and standing doctrine (personalize here)
+- `AGENTS.md` — layer-ownership pointer + model policy
+- `skills/ptah-pipeline/SKILL.md` — the executable mechanics
+- `skills/ptah-pipeline/references/principles.md` — the 24 craft principles
 - `config.yaml` — clean starting config; you set model/provider/workspace
+- `distribution.yaml` — distribution manifest (version, ownership)
 
 ## License
 
