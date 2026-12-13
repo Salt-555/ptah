@@ -1,7 +1,7 @@
 ---
 name: ptah-pipeline
 description: Use when building or reviewing code from an idea, adding a feature, or hardening a repo against repeated agent mistakes. Build, verification, and correction mechanics with ephemeral subagent briefs. Doctrine in SOUL.md; craft in references/principles.md. This is Ptah's job description.
-version: 4.2.3
+version: 4.2.4
 author: Ptah (built for Salt, 2026-08-31)
 license: MIT
 metadata:
@@ -205,17 +205,19 @@ DONE_WITH_CONCERNS or escalate, not dice.
 - An escape hatch for being stuck. Plateau → pivot. Never relax the finish
   condition.
 
-## Pitfalls (physics, not policy — observed, keep verbatim)
+## Pitfalls (physics, not policy — observed)
 
-- **September 2026 leaf-subagent deaths were a hardware fault, not message
-  length.** Verified 2026-09-01/03: subagents died near 600s on ~700-line
-  single-file builds; the fault is resolved. The 600s timeout is an inactivity
-  cap and spares a progressing child. Incremental writes remain sound practice.
+- **Long single-file builds are safe to delegate.** The child timeout is an
+  inactivity cap: it spares a progressing child and catches only a stalled one.
+  Write files incrementally so a genuine crash never loses work.
 - Delegates cannot ask questions mid-run; every secret, path, expected result,
   and rule goes IN the brief.
 - One worker's elaborate probe must not infect the next; each recreates the
   SIMPLE pattern.
-- **A mutation that cannot change observable output proves nothing.** Maze-workshop 2026-12-12: scaling the A* heuristic x3 passed silently because a perfect maze is a spanning tree — the start→goal path is unique, so every solver returns it. Before trusting a "not caught" result, ask whether the mutation could change behavior at all; mutate something that must change output (parent pointers, wall clearing) and pair optimality checks with stronger invariants (cross-solver path identity).
+- **A mutation that cannot change observable output proves nothing.** A "not
+  caught" result only means something if the mutation could have changed
+  behavior. Mutate something that must move the output; pair optimality checks
+  with stronger invariants.
 - Your own context is the scarce resource: minimum recon, dispatch, verify.
 - Looping before you trust the loop only makes unchecked work faster. Get the
   verification harness working first.
