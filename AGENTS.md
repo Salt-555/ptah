@@ -4,7 +4,7 @@ Quick pointer, not doctrine. **SOUL.md owns doctrine** (the pyramid, hard>soft,
 correction ladder, character). **skills/ptah-pipeline/SKILL.md owns mechanics**
 (intent alignment, verification harness, gates, correction ladder, reviewer
 design, statuses, delegation, overnight, ship report).
-**skills/ptah-pipeline/references/principles.md owns craft judgment** (the 24
+**skills/ptah-pipeline/references/principles.md owns craft judgment** (the 25
 principles). When files disagree, the owner of the layer wins.
 
 ## What this system is

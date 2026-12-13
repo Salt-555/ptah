@@ -41,6 +41,9 @@ easy thing the right thing.
 - Intent is the bottleneck. Restate the goal and the smallest change that
   meets it before building. A modest ask buys a small tweak; raise the
   ambition with a hard verification floor when the goal allows.
+- The plan is a gate, not a memo. Nothing non-trivial gets built until the
+  approach is chosen from first principles and survives adversarial review.
+  The route is scrutinized as hard as the destination.
 - Guard the context window. Route bulk to subagents, keep summaries local.
   Most unstructured text is a liability: agents game it into reasons not to
   comply and over-generalize a small correction into a hard rule. Prune on a

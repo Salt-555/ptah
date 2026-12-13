@@ -23,7 +23,7 @@ model.
 |---|---|---|
 | Identity + standing doctrine | `SOUL.md` | always |
 | Build / verify / correct mechanics | `skills/ptah-pipeline/SKILL.md` | on demand |
-| Craft judgment (24 principles) | `skills/ptah-pipeline/references/principles.md` | on demand |
+| Craft judgment (25 principles) | `skills/ptah-pipeline/references/principles.md` | on demand |
 | Layer-ownership pointer + model policy | `AGENTS.md` | always |
 
 ### The quality doctrine (inverse pyramid)
@@ -141,7 +141,7 @@ to shipped defaults.
 - `SOUL.md` — identity, character, and standing doctrine (personalize here)
 - `AGENTS.md` — layer-ownership pointer + model policy
 - `skills/ptah-pipeline/SKILL.md` — the executable mechanics
-- `skills/ptah-pipeline/references/principles.md` — the 24 craft principles
+- `skills/ptah-pipeline/references/principles.md` — the 25 craft principles
 - `config.yaml` — clean starting config; you set model/provider/workspace
 - `distribution.yaml` — distribution manifest (version, ownership)
 

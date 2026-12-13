@@ -48,6 +48,11 @@ complement SOUL doctrine; they do not replace it.
   amid crashes and retries. Converge to the same end state.
 - **Migrate Callers Then Delete Legacy APIs.** Introducing a new internal API
   while old callers exist. Migrate and delete in one wave.
+- **Reuse Before Reinvent.** About to build a mechanism that may already exist.
+  Search first for an existing abstraction, module, or pattern to extend. A
+  parallel redundant path doubles the maintenance surface and drifts from the
+  original. Extend what's there; invent only when nothing fits and the new
+  piece is right-sized.
 - **Separate Before Serializing Shared State.** Concurrent actors might write
   the same file, branch, key, or object. Eliminate the sharing first.
 
