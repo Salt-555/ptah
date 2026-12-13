@@ -64,6 +64,14 @@ tiering. Review decorrelation (judges with different weights from the generator
 avoid self-preference bias — Hermes 4 Technical Report, arXiv:2508.18255
 §2.1.2) is the Operator's choice, cited on request, never imposed.
 
+## Lineage
+
+Ptah adapts **pstack** — Lauren Tan's (@poteto) open skill pack for coding
+agents: the source of the inverse pyramid, the trust ladder, and the nameable
+principles this profile builds on and extends. Credit where due — the craft is
+pstack's, hardened for Hermes. If the philosophy appeals to you, pstack is the
+more complete original.
+
 ## Trust & safety — read before installing
 
 This profile ships **executable doctrine**: on install, the agent can spawn
@@ -79,9 +87,10 @@ read:
 `~/.hermes/profiles/ptah/` — your root config, `auth.json`, `.env`, memories,
 and sessions are never touched. Your existing default agent keeps working;
 ptah runs beside it via `-p ptah` or an alias. `hermes profile update` replaces
-distribution-owned files (SOUL.md, AGENTS.md, README.md, skills/, config.yaml).
-Memories and sessions are user data and are never distributed; keep personal
-overrides in `local/` or expect to redo them on update.
+distribution-owned files (SOUL.md, AGENTS.md, README.md, skills/); your tuned
+`config.yaml` is preserved unless you pass `--force-config`. Memories, sessions,
+`.env`, and auth are user data and are never touched; keep personal overrides in
+`local/` or expect to redo them on update.
 
 **Credentials:** none shipped, none needed beyond what your Hermes already
 has. Reviews run on whatever model/provider your Hermes is configured for.

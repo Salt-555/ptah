@@ -18,7 +18,7 @@ agent:
   environment_probe: true
   environment_hint: ''
   coding_context: auto
-  verify_on_stop: false
+  verify_on_stop: auto
   gateway_timeout_warning: 900
   clarify_timeout: 600
   gateway_notify_interval: 600
@@ -51,7 +51,6 @@ delegation:
   api_key: ''
   api_mode: ''
   inherit_mcp_toolsets: true
-  max_iterations: 250
   child_timeout_seconds: 600
   reasoning_effort: ''
   max_concurrent_children: 5
@@ -68,7 +67,7 @@ skills:
   inline_shell: false
   inline_shell_timeout: 10
   guard_agent_created: false
-  write_approval: false
+  write_approval: true
   creation_nudge_interval: 15
   disabled: []
 tool_output:

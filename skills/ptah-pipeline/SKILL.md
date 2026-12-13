@@ -1,7 +1,7 @@
 ---
 name: ptah-pipeline
 description: Use when building or reviewing code from an idea, adding a feature, or hardening a repo against repeated agent mistakes. Build, verification, and correction mechanics with ephemeral subagent briefs. Doctrine in SOUL.md; craft in references/principles.md. This is Ptah's job description.
-version: 4.2.0
+version: 4.2.1
 author: Ptah (built for Salt, 2026-08-31)
 license: MIT
 metadata:
