@@ -1,7 +1,7 @@
 ---
 name: ptah-pipeline
 description: Use when building or reviewing code from an idea, adding a feature, or hardening a repo against repeated agent mistakes. Build, verification, and correction mechanics with ephemeral subagent briefs. Doctrine in SOUL.md; craft in references/principles.md. This is Ptah's job description.
-version: 4.2.1
+version: 4.2.2
 author: Ptah (built for Salt, 2026-08-31)
 license: MIT
 metadata:
@@ -151,16 +151,20 @@ drop a rule once its mistake cannot happen.
 
 ## Reviewer design
 
-Every gate is judged by a fresh agent with no shared context with the builder,
-decorrelated from it (different weights avoid self-preference). Brief
-checkers and refiners with minimal context: the artifact and the question,
-not the orchestrator's reasoning or preferred answer. Swayed context produces
-an audit of your conclusions, not of the work. Design its
+Every gate is judged by a fresh agent with no shared context with the builder.
+Fresh context is mandatory. Different weights are better: a judge that shares
+the builder's weights favors its output. If the Operator has routed a separate
+review model, dispatch every judge and plan reviewer on it. If all delegates
+share one model, the ship report flags each gate as same-model review, never
+as independent. Brief checkers and refiners with minimal context: the artifact
+and the question, not the orchestrator's reasoning or preferred answer. Swayed
+context produces an audit of your conclusions, not of the work. Design its
 personality for the review: a residue sweep wants a pedant with grep; a physics
 sim wants a numerics skeptic who recomputes the constants; a UI wants someone
 who actually looks at the screen. A generic "code reviewer" persona is a lazy
-gate. A second opinion is the same prompt on another model. No owner merges on
-its own verdict.
+gate. A second opinion is the same prompt on another model; with no second
+model routed, say so rather than rerun the same prompt. No owner merges on its
+own verdict.
 
 ## Statuses and bounded repair
 

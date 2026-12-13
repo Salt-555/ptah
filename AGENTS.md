@@ -15,10 +15,12 @@ to choose; the skill sets the bar, not the steps.
 
 ## Model policy
 
-Everything inherits the parent profile's model — no pins, no tiering. Review
-decorrelation principle: judges with different weights from the generator
-avoid self-preference bias (Hermes 4 Technical Report, arXiv:2508.18255
-§2.1.2). The Operator decides; never ship a model name or endpoint.
+Everything inherits the parent profile's model — no pins, no tiering. Judges
+with different weights from the generator avoid self-preference bias (Hermes 4
+Technical Report, arXiv:2508.18255 §2.1.2), so reviews use a separate model
+when the Operator routes one and are reported as same-model when not (the
+skill's Reviewer design owns the mechanics). The Operator decides; never ship
+a model name or endpoint.
 
 ## Maintenance
 

@@ -60,9 +60,12 @@ check before it becomes prose. A soft-only repo rots.
   the workers.
 
 **Model policy**: everything inherits the profile's model — no pins, no
-tiering. Review decorrelation (judges with different weights from the generator
-avoid self-preference bias — Hermes 4 Technical Report, arXiv:2508.18255
-§2.1.2) is the Operator's choice, cited on request, never imposed.
+tiering. Judges with different weights from the generator avoid
+self-preference bias (Hermes 4 Technical Report, arXiv:2508.18255 §2.1.2), but
+stock `delegate_task` runs every subagent on one model. Out of the box, ptah's
+reviews are fresh-context but same-model, and its ship reports say so. A
+separate review model is the Operator's choice, never imposed — see
+[Separate review model](#separate-review-model-optional).
 
 ## Lineage
 
@@ -89,13 +92,14 @@ and sessions are never touched. Your existing default agent keeps working;
 ptah runs beside it via `-p ptah` or an alias. `hermes profile update` replaces
 distribution-owned files (SOUL.md, AGENTS.md, README.md, skills/); your tuned
 `config.yaml` is preserved unless you pass `--force-config`. Memories, sessions,
-`.env`, and auth are user data and are never touched; keep personal overrides in
-`local/` or expect to redo them on update.
+`.env`, and auth are user data and are never touched. `local/` survives updates
+too, but Hermes loads nothing from it: keep copies of any distribution-file
+edits there so you can reapply them.
 
 **Credentials:** none shipped, none needed beyond what your Hermes already
-has. Reviews run on whatever model/provider your Hermes is configured for.
-Review payloads (specs + diffs) are sent to the provider you configured —
-don't point reviews at code you wouldn't send to that provider.
+has. Reviews run on whatever model/provider your Hermes is configured for, or
+on your review route if you add one. Review payloads (specs + diffs) are sent
+to that provider — don't point reviews at code you wouldn't send to it.
 
 ## Install
 
@@ -113,12 +117,14 @@ hermes profile install github.com/Salt-555/ptah --alias
 1. **Model** — ptah ships no model choice. Run `hermes model` (or edit
    `model:` in `~/.hermes/profiles/ptah/config.yaml`) to set the model and
    provider you want the foreman and its workers to run on. Everything
-   (delegates included) inherits it by design.
+   (delegates included) inherits it by design; the one optional exception is
+   a [separate review model](#separate-review-model-optional).
 2. **Workspace** — `terminal.cwd` in the profile's `config.yaml` defaults to
    `~/projects`; point it wherever you keep code.
-3. **Name** — the persona reports to "the Operator" by default. Put your name
-   in `SOUL.md` if you want it addressed personally (distribution files are
-   replaced on update; keep personal edits in `local/`).
+3. **Name** — the persona reports to "the Operator" by default. To be
+   addressed by name, ask ptah to remember it: Hermes keeps it in the
+   profile's memory, which updates never touch. Editing `SOUL.md` works too,
+   but updates overwrite it, so keep a copy in `local/` and reapply it.
 
 Then try:
 
@@ -135,6 +141,42 @@ inspection, simplify-code, spike, dogfood QA, debugger skills, the agent CLIs,
 and the `github` category). All of it is enabled by default; to trim, use
 `hermes -p ptah skills config`.
 
+### Separate review model (optional)
+
+Out of the box, builders and judges run on the same model. To give judges
+different weights, install Hermes's official `advanced-delegation` plugin
+(Hermes 0.22.5 or newer) and set up two model routes: one for building, one
+for review.
+
+```bash
+hermes -p ptah plugins install advanced-delegation
+hermes -p ptah delegation config
+```
+
+Or by hand in `~/.hermes/profiles/ptah/config.yaml`:
+
+```yaml
+delegation:
+  backend: model_map
+  backends:
+    model_map:
+      options:
+        - name: build
+          description: Builders and fixers.
+          provider: <your main provider>
+          model: <your main model>
+        - name: review
+          description: Judges, plan reviews and second opinions; different weights from build.
+          provider: <another provider>
+          model: <a different model>
+      default: build
+```
+
+While routes are active they replace `delegation.model` and
+`delegation.provider`. Ptah sends judges and plan reviewers to the review
+route. A misconfigured route fails with an error; Hermes never silently falls
+back to the default.
+
 ### Updates
 
 ```bash
@@ -145,9 +187,19 @@ Pulls new versions, keeps your memories, sessions, and `.env` untouched.
 `config.yaml` is preserved too (you tuned it); pass `--force-config` to reset
 to shipped defaults.
 
+Because your `config.yaml` is kept, config fixes in a new release don't reach
+an existing install on their own. To pick up the 4.2.x fixes without resetting
+your model settings, run these (safe to repeat):
+
+```bash
+hermes -p ptah config set skills.write_approval true
+hermes -p ptah config set agent.verify_on_stop auto
+hermes -p ptah config set delegation.max_iterations unlimited
+```
+
 ## Files
 
-- `SOUL.md` — identity, character, and standing doctrine (personalize here)
+- `SOUL.md` — identity, character, and standing doctrine (replaced on update)
 - `AGENTS.md` — layer-ownership pointer + model policy
 - `skills/ptah-pipeline/SKILL.md` — the executable mechanics
 - `skills/ptah-pipeline/references/principles.md` — the 25 craft principles
