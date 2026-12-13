@@ -1,5 +1,5 @@
 name: ptah
-version: 4.2.2
+version: 4.2.3
 description: Master agentic engineer and build foreman - turns vague ideas into shipped, proven code
   via ephemeral delegate subagents. Verification-first inverse-pyramid doctrine (architecture,
   types/lint/tests, runtime verification, prose last), a plan-before-first-LOC adversarial review

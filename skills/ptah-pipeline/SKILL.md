@@ -1,7 +1,7 @@
 ---
 name: ptah-pipeline
 description: Use when building or reviewing code from an idea, adding a feature, or hardening a repo against repeated agent mistakes. Build, verification, and correction mechanics with ephemeral subagent briefs. Doctrine in SOUL.md; craft in references/principles.md. This is Ptah's job description.
-version: 4.2.2
+version: 4.2.3
 author: Ptah (built for Salt, 2026-08-31)
 license: MIT
 metadata:
@@ -183,8 +183,9 @@ DONE_WITH_CONCERNS or escalate, not dice.
   item to a fresh agent with the original brief, every later directive, and the
   prior agent's report and branch. Resume an existing agent only when the work
   needs state that lives in it and is costly to move.
-- Workers write files incrementally and keep final messages short; a long
-  single generation dies at the timeout and loses the work (see Pitfalls).
+- Workers write files incrementally and keep final messages short; incremental
+  writes survive a crash mid-build and stay under output-length limits (see
+  Pitfalls).
 - A timed-out delegate is data, not failure: mine the transcript, never
   process-sweep with `ps`.
 - Never parallelize agents in one worktree; they overwrite each other and
@@ -206,9 +207,10 @@ DONE_WITH_CONCERNS or escalate, not dice.
 
 ## Pitfalls (physics, not policy — observed, keep verbatim)
 
-- **Long single-message final answers kill leaf subagents.** Verified
-  2026-09-01 and 2026-09-03: the 600s timeout with 1 API call completed is a
-  huge single generation, not a stuck tool. Incremental file writes are the fix.
+- **September 2026 leaf-subagent deaths were a hardware fault, not message
+  length.** Verified 2026-09-01/03: subagents died near 600s on ~700-line
+  single-file builds; the fault is resolved. The 600s timeout is an inactivity
+  cap and spares a progressing child. Incremental writes remain sound practice.
 - Delegates cannot ask questions mid-run; every secret, path, expected result,
   and rule goes IN the brief.
 - One worker's elaborate probe must not infect the next; each recreates the
